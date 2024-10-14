@@ -288,4 +288,224 @@ The release strategy is designed to ensure smooth, reliable deployments across a
      - **Production**: Establish a robust backup strategy, including automated daily backups and tested recovery procedures to minimize downtime in case of data loss or incidents.
 
 
+## Non-Functional Requirements for Availability
+
+### 1. Availability Target
+**Description**: The system must achieve an availability of at least 99.9% during operational hours, as outlined in the Service Level Agreement (SLA).
+
+### 2. Scheduled Maintenance Windows
+**Description**: Scheduled maintenance must occur during off-peak hours, ideally between 12 AM and 4 AM local time, to minimize user impact.
+
+### 3. Incident Response Plan
+**Description**: An incident response plan must be established to address unplanned outages, with a maximum recovery time objective (RTO) of 1 hour.
+
+### 4. Redundancy
+**Description**: Implement redundancy across all critical components to eliminate single points of failure and enhance system availability.
+
+### 5. Monitoring and Alerts
+**Description**: Utilize monitoring tools to track system uptime and performance, triggering alerts for any anomalies or downtimes.
+
+---
+
+## Non-Functional Requirements for Reliability
+
+### 1. Failure Rate
+**Description**: The system should maintain a failure rate of less than 0.1% over a 30-day period to minimize disruptions.
+
+### 2. Load Testing
+**Description**: Conduct regular load testing to identify potential bottlenecks and ensure the system can handle expected user loads without failure.
+
+### 3. Error Recovery
+**Description**: Implement automatic error recovery mechanisms to restore functionality without manual intervention for known issues.
+
+### 4. Health Checks
+**Description**: Perform regular health checks on system components to identify and rectify potential reliability issues before they impact users.
+
+### 5. Documentation and Training
+**Description**: Maintain up-to-date documentation and conduct training for staff to ensure effective handling of reliability-related incidents.
+
+---
+
+## Non-Functional Requirements for Recoverability
+
+### 1. Data Backup and Restoration
+**Description**: The system must have robust data backup mechanisms in place to ensure quick restoration of data after a failure.
+
+### 2. Backup Frequency
+**Description**: Implement automated backups of critical data at least every 24 hours, with incremental backups every hour.
+
+### 3. Disaster Recovery Plan
+**Description**: A comprehensive disaster recovery plan must be in place to minimize downtime and data loss following a catastrophic event.
+
+### 4. RTO and RPO
+**Description**: Define Recovery Time Objectives (RTO) of 2 hours and Recovery Point Objectives (RPO) of 1 hour for critical systems.
+
+### 5. Continuous Monitoring and Improvement
+**Description**: Continuous monitoring of system performance and recovery processes is essential to ensure effective response to incidents.
+
+
+## Non-Functional Requirements for Business Continuity
+
+### 1. Business Impact Analysis (BIA)
+**Description**: Conduct a comprehensive Business Impact Analysis to identify critical functions and resources required to maintain operations during a disaster.
+
+### 2. Continuity Planning
+**Description**: Develop and maintain a Business Continuity Plan (BCP) that outlines procedures for maintaining essential functions during and after a disaster.
+
+### 3. Training and Awareness
+**Description**: Regularly train employees on business continuity procedures and conduct awareness programs to ensure readiness in the event of a disaster.
+
+### 4. Regular Testing and Drills
+**Description**: Conduct regular testing and simulation drills of the BCP to identify gaps and improve response strategies.
+
+### 5. Communication Plan
+**Description**: Establish a communication plan to ensure timely and accurate information is disseminated to stakeholders during a disaster.
+
+---
+
+## Non-Functional Requirements for Cost Management
+
+### 1. Budget Planning
+**Description**: Implement a detailed budgeting process that aligns project objectives with financial resources, ensuring comprehensive planning for all costs.
+
+### 2. Cost Tracking and Reporting
+**Description**: Utilize cloud management tools to continuously monitor and report on project expenses, providing real-time visibility into cost management.
+
+### 3. Cost Optimization Strategies
+**Description**: Develop and implement strategies for optimizing cloud resource usage to minimize costs while maintaining service quality.
+
+### 4. Regular Financial Review
+**Description**: Conduct regular reviews of project expenditures and financial forecasts to ensure alignment with budget goals and make necessary adjustments.
+
+### 5. Alerts for Budget Thresholds
+**Description**: Set up automated alerts to notify stakeholders when spending approaches predefined budget thresholds to facilitate timely corrective actions.
+
+---
+
+## Non-Functional Requirements for System Maintenance and Support
+
+### 1. Monitoring and Alerts
+**Description**: Implement monitoring tools to track system performance and generate alerts for any anomalies or issues to facilitate prompt resolution.
+
+### 2. User Support Documentation
+**Description**: Maintain comprehensive user support documentation, including FAQs, troubleshooting guides, and system usage instructions to assist end-users.
+
+### 3. Scheduled Maintenance Windows
+**Description**: Establish regular maintenance windows during off-peak hours to perform system updates and enhancements with minimal user disruption.
+
+### 4. Support Response Time
+**Description**: Define and adhere to response time commitments for support requests, ensuring users receive timely assistance for their issues.
+
+### 5. Continuous Improvement
+**Description**: Regularly review system performance and user feedback to identify opportunities for enhancements and optimize support processes.
+
+## Use Case Table
+
+| Use Case Name               | Add Account with Country Name                                         |
+|-----------------------------|----------------------------------------------------------------------|
+| **Summary**                 | A user can add a new bank account with a specified country.          |
+| **Basic Flow**              | 1. The user navigates to the account creation page.                  |
+|                             | 2. The system requests the user to enter account details, including country. |
+|                             | 3. The user fills out the required fields and submits the form.      |
+|                             | 4. The system validates the input.                                   |
+|                             | 5. Upon successful validation, the system saves the account information. |
+|                             | 6. The system displays a success message.                            |
+| **Alternative Flows**       | Step 4: If validation fails, the system displays an error message and prompts the user to correct the input. |
+| **Preconditions**           | N/A                                      |
+| **Postconditions**          | A new bank account is added, and the user receives confirmation.     |
+| **Business Rules**          | The country field must be included in all new account creations.     |
+
+---
+
+| Use Case Name               | Navigate to Accounts Page                                             |
+|-----------------------------|----------------------------------------------------------------------|
+| **Summary**                 | A user can navigate from the home page to the accounts page.        |
+| **Basic Flow**              | 1. The user accesses the home page.                                  |
+|                             | 2. The user selects the "Accounts" option from the menu.            |
+|                             | 3. The system retrieves and displays the accounts associated with the user. |
+| **Alternative Flows**       | None                                                                |
+| **Preconditions**           | N/A                                        |
+| **Postconditions**          | The user is on the accounts page, viewing their accounts.           |
+| **Business Rules**          | The accounts displayed must belong to the logged-in user.           |
+
+---
+
+| Use Case Name               | View Account Details                                                 |
+|-----------------------------|----------------------------------------------------------------------|
+| **Summary**                 | A user can view details of a specific bank account.                 |
+| **Basic Flow**              | 1. The user navigates to the accounts page.                         |
+|                             | 2. The user selects an account from the list.                       |
+|                             | 3. The system retrieves and displays the account's details, including balance, account number, country, and transaction history. |
+|                             | 4. The user can choose to return to the accounts list or go back to the home page. |
+| **Alternative Flows**       | None                                                                |
+| **Preconditions**           | The user must be logged in and have at least one bank account.     |
+| **Postconditions**          | The user views the selected account details.                        |
+| **Business Rules**          | Account details must be accurate and updated in real-time.         |
+
+
+# Entity-Relationship Diagram
+
+<img width="215" alt="Screenshot 2024-10-14 at 11 50 33" src="https://github.com/user-attachments/assets/39cafa8b-ece7-44a1-adb0-99a951f13971">
+
+#Data Flow Diagram
+
+<img width="596" alt="Screenshot 2024-10-14 at 11 56 43" src="https://github.com/user-attachments/assets/0f1d44ec-25dd-43d3-ac1c-98c7adc7c343">
+
+
+# Software Quality Assurance (SQA) Requirements
+
+## 1. Test Plan
+
+### 1.1 Testing Approach
+The testing approach for the user registration and account management system includes a combination of manual and automated testing methodologies to ensure comprehensive coverage of all software features. The major groups of software features include:
+
+- **User Registration**: Testing input validation for username and password, handling of duplicate usernames, and confirmation of successful registration messages.
+- **Account Management**: Testing account creation, detail viewing, and navigation within the application.
+- **Integration Testing**: Testing the interaction between the Web App, API, and Database to ensure proper data flow and component integration.
+
+### Major Testing Activities
+- **Unit Testing**: Each module will be tested individually for functionality and reliability.
+- **Integration Testing**: Ensuring the Web App, API, and Database components interact correctly.
+- **System Testing**: Evaluating the complete system's compliance with specified requirements.
+- **User Acceptance Testing (UAT)**: Involving end-users to validate the usability and functionality of the application.
+
+### Testing Techniques
+- **Functional Testing**: Verifying that each function of the software application operates in conformance with the requirement specifications.
+- **Unit Testing**: Focusing on individual components to ensure each part functions correctly.
+
+### Testing Tools
+- **Azure DevOps**: For managing testing processes, tracking bugs, and continuous integration/continuous deployment (CI/CD).
+- **Postman**: For API testing.
+- **Azure Load Testing**: For performance testing and simulating user load.
+
+### 1.2 Tests to be Performed
+The following tests have been developed for the system:
+
+1. **User Registration Tests**
+   - **Test Case 1**: Validate user registration with valid data.
+     - **Description**: Test the system's response to a successful registration.
+     - **Expected Result**: User receives a success message and is redirected appropriately.
+     - **Link to Test Results**: [User Registration Test Results](#)
+
+   - **Test Case 2**: Validate user registration with a duplicate username.
+     - **Description**: Ensure that the system prevents registration with an existing username.
+     - **Expected Result**: System displays an error message indicating the username is taken.
+     - **Link to Test Results**: [Duplicate Username Test Results](#)
+
+2. **Account Management Tests**
+   - **Test Case 3**: Validate adding a new account.
+     - **Description**: Test the system's response when a new account is added.
+     - **Expected Result**: Account is successfully added, and a confirmation message is displayed.
+     - **Link to Test Results**: [Add Account Test Results](#)
+
+   - **Test Case 4**: Validate viewing account details.
+     - **Description**: Ensure that the account details are displayed correctly after selection.
+     - **Expected Result**: All account information is retrieved and displayed properly.
+     - **Link to Test Results**: [View Account Details Test Results](#)
+
+3. **Integration Tests**
+   - **Test Case 5**: Validate API calls from the Web App.
+     - **Description**: Ensure that API endpoints are correctly called from the frontend and return expected data on both of the 
+     - **Expected Result**: The API responds with the correct status codes and data.
+     - **Link to Test Results**: [API Call Test Results](#)
 
