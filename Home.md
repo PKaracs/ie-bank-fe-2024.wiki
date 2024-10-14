@@ -29,3 +29,164 @@ The following assumptions are made in the design and development of the bank acc
 Any changes to these assumptions may impact the requirements or timelines of the project.
 
 
+## General System Description
+
+### System Context
+
+The bank account management system consists of the following components:
+
+1. **Frontend (User Interface)**:
+   - **Function**: The frontend provides the user interface that allows bank customers and staff to interact with the system. It is responsible for rendering the home page, managing bank account data, and facilitating the addition of new fields such as the "country" field during account creation.
+   - **Interface**: The frontend is built using Vue.js and communicates with the backend via RESTful API calls. It is hosted on Azure App Service.
+  
+2. **Backend (Business Logic)**:
+   - **Function**: The backend handles all business logic, processes user requests, manages data validation, and communicates with the database to retrieve or update account information. It also implements new features like adding the "country" field to bank accounts.
+   - **Interface**: The backend is built using Python's Flask framework. It communicates with the frontend via APIs and with the database using SQLAlchemy. It is hosted on Azure App Service.
+  
+3. **Database (Data Storage)**:
+   - **Function**: The database stores all the bank account information, including the newly added "country" field. It manages user data, transactions, and system logs.
+   - **Interface**: The backend connects to the database via SQLAlchemy. The database is hosted on Azure PostgreSQL Flexible Server.
+
+## Infrastructure Architecture design
+
+<img width="620" alt="Screenshot 2024-10-14 at 11 15 42" src="https://github.com/user-attachments/assets/c34326c4-82ce-4bac-98bd-59a66ddc8eb8">
+
+#### **Development Environment**
+
+The **Development** environment is used by the development team for building, testing, and iterating on new features. It prioritizes flexibility, faster deployment cycles, and lower costs over high availability or large-scale performance.
+
+##### Components:
+1. **App Service App [icon: azure-app-services]**: 
+   - Minimal scaling, typically limited to one or two instances.
+   - Auto-scaling is disabled to reduce costs.
+   
+2. **SQL Database [icon: azure-sql-database]**: 
+   - A small instance with a lower-tier pricing model to minimize costs.
+   - No production-level data, only test datasets.
+
+3. **Application Insights [icon: azure-application-insights]**: 
+   - Basic telemetry tracking for testing performance.
+   - Used primarily for debugging and identifying issues during development.
+
+4. **Azure Monitor & Log Analytics [icon: azure-monitor]**: 
+   - Monitoring is set up with lower alert thresholds since performance and stability aren’t the primary focus.
+   - Logs are stored for short periods to save resources.
+
+---
+
+#### **UAT (User Acceptance Testing) Environment**
+
+The **UAT Environment** is designed to mirror the production setup as closely as possible. It is used for testing by end users or stakeholders before final deployment to production. This environment focuses on stability and replicating real-world scenarios without full-scale deployment.
+
+##### Components:
+1. **App Service App [icon: azure-app-services]**: 
+   - Similar setup to production but with fewer instances for cost efficiency.
+   - Auto-scaling is enabled but at a reduced capacity compared to production.
+
+2. **SQL Database [icon: azure-sql-database]**: 
+   - Mid-tier database instance.
+   - Contains anonymized production data or test datasets that closely mimic real data.
+
+3. **Application Insights [icon: azure-application-insights]**: 
+   - Full telemetry tracking is enabled to replicate production behavior.
+   - Used to gather insights on how the system performs under near-real conditions.
+
+4. **Azure Monitor & Log Analytics [icon: azure-monitor]**: 
+   - Alerts are set up to reflect production standards, but logs may have shorter retention periods.
+   - Complete monitoring is enabled to ensure issues are caught before production release.
+
+---
+## Environments Design
+
+### 1. Local Development Environment
+
+**Purpose:**  
+The Local Development Environment is designed for individual developers to build, test, and debug code on their local machines. It allows for quick iteration and experimentation without impacting other team members or the broader system.
+
+**Components:**
+- **Development Tools**: 
+  - IDEs (e.g., Visual Studio Code, JetBrains) for writing code.
+  - Local emulators or simulators for testing APIs or mobile applications.
+  
+- **Local Database**: 
+  - A lightweight database (e.g., SQLite, PostgreSQL) for storing test data and configurations.
+
+- **Version Control**: 
+  - Git for managing source code and collaboration.
+
+- **Containerization (Optional)**: 
+  - Docker to create consistent development environments that mirror production setups.
+
+---
+
+### 2. Cloud Development Environment
+
+**Purpose:**  
+The Cloud Development Environment allows developers to collaborate on projects in a shared environment that mimics production. This environment is suitable for integrating and testing code collaboratively before moving to UAT.
+
+**Components:**
+- **Cloud Services**: 
+  - Azure App Service for hosting applications.
+  - Azure SQL Database for cloud-based data storage.
+
+- **CI/CD Pipeline**: 
+  - Azure DevOps or GitHub Actions for automated build and deployment processes.
+  
+- **Application Insights**: 
+  - Monitoring and telemetry to track application performance during development.
+
+- **Shared Resources**: 
+  - Shared storage and repositories for code, documentation, and assets.
+
+---
+
+### 3. User Acceptance Test (UAT) Environment
+
+**Purpose:**  
+The UAT Environment is used for testing the application with real users or stakeholders to ensure that it meets their requirements and functions as expected. This environment mimics the production environment as closely as possible to validate the application before deployment.
+
+**Components:**
+- **App Service**: 
+  - Azure App Service to host the application in a configuration similar to production.
+
+- **SQL Database**: 
+  - A cloud SQL Database instance that uses a snapshot of production data for realistic testing.
+
+- **Monitoring Tools**: 
+  - Application Insights and Azure Monitor configured to track application behavior and performance.
+
+- **User Access**: 
+  - Access control mechanisms to allow designated users to test the application.
+
+---
+
+## Release Strategy
+
+**Overview:**  
+The release strategy is designed to ensure smooth, reliable deployments across all environments while minimizing downtime and risks. The strategy includes automated processes for continuous integration and delivery, ensuring that all changes are tested and validated before they reach production.
+
+### Key Elements of the Release Strategy:
+
+1. **Continuous Integration (CI)**:
+   - Automated builds and tests triggered on every pull request using GitHub Actions.
+   - Running unit tests and integration tests to catch issues early.
+
+2. **Continuous Deployment (CD)**:
+   - Automatic deployment to the Cloud Development Environment upon successful CI.
+   - Manual approval step to deploy from Cloud Development to the UAT Environment, ensuring that all stakeholders are aligned.
+
+3. **Environment Configuration**:
+   - Use of Infrastructure as Code (IaC) in this case Azure bicep to define and provision infrastructure consistently across environments.
+   - Configuration files for environment-specific settings (e.g., database connections, API keys) to avoid hardcoding.
+
+4. **Staging and Production Releases**:
+   - UAT testing followed by a final approval step before releasing to Production.
+
+5. **Monitoring and Rollback Procedures**:
+   - Post-deployment monitoring using Application Insights to detect issues immediately.
+   - Defined rollback procedures to revert to the last stable release in case of critical failures.
+
+6. **Documentation and Communication**:
+   - Clear documentation of deployment procedures, including how to execute manual steps.
+
+
