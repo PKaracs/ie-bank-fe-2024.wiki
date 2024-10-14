@@ -190,3 +190,102 @@ The release strategy is designed to ensure smooth, reliable deployments across a
    - Clear documentation of deployment procedures, including how to execute manual steps.
 
 
+##Functional Requirements
+
+# Functional Requirements
+
+1. **Home Page Display**
+   - The web application must display a home page when a user accesses the root URL.
+
+2. **Account Creation**
+   - The web application must allow users to create a new bank account by entering the required information, including the country.
+
+3. **Country Field Addition**
+   - The system must include a new field for the country when creating a bank account.
+
+4. **Monitoring and Analytics**
+
+5. **Ensuring CI/CD pipelines are set up**
+
+6. **Development Deployment**
+
+7. **Unique identifier for each user**
+
+8. **Input Validation**
+
+9. **Error Handling**
+
+10. **Monitoring system health with Azure Insights**
+
+11. **Home Page**
+
+12. **Unit tests and functional tests**
+
+13. **Add Bank Account**
+
+14. **Edit Bank Account**
+
+15. **View Bank Account**
+
+16. **Delete Bank Account**
+
+17. **Backup and Recovery**
+    - The system must implement regular data backups and provide recovery options in case of data loss.
+
+18. **Sleek User Interface**
+
+19. **Monitoring and Analytics**
+    - The system must integrate with Azure Application Insights to monitor application performance and usage.
+
+20. **User Acceptance Testing (UAT) Deployment**
+    - In order to test the product on selected users.
+
+
+# Non-Functional Requirements: Security Controls
+
+## 1. Authentication and Authorization
+
+**Description**: Secure authentication and authorization mechanisms must be enforced for Azure App Service and Azure Database for PostgreSQL across all environments.
+
+### Security Controls:
+- **Development Environment**: 
+  - Utilize Azure Active Directory (Azure AD) for user authentication.
+  - Require developers to authenticate using Multi-Factor Authentication (MFA).
+  
+- **Testing/UAT Environment**: 
+  - Implement Role-Based Access Control (RBAC) in Azure AD to restrict access.
+
+- **Production Environment**: 
+  - Enforce Azure AD with MFA for all production access.
+
+
+## 2. **Audit Logging**
+   - **Requirement**: Maintain comprehensive audit logs to track user activities and system changes, which can be reviewed for compliance and security analysis.
+   - **Implementation**:
+     - **Development**: Basic logging of actions taken within the development environment, focusing on critical operations.
+     - **UAT**: Implement detailed logging of user interactions and changes to facilitate user acceptance feedback.
+     - **Production**: Utilize Azure Monitor and Log Analytics to capture and analyze detailed logs of all user activities, including authentication attempts, data modifications, and system errors.
+
+## 3. **Vulnerability Management**
+   - **Requirement**: Regularly scan for vulnerabilities and apply security patches to the application and underlying infrastructure.
+   - **Implementation**:
+     - **Development**: Use static code analysis tools during development to identify security vulnerabilities in code.
+     - **UAT**: Conduct penetration testing on the UAT environment before deployment to production to uncover potential security issues.
+     - **Production**: Implement a regular vulnerability scanning and patch management process, ensuring all components are updated and any identified vulnerabilities are remediated promptly.
+
+## 4. **Monitoring and Incident Response**
+   - **Requirement**: Establish a monitoring system to detect and respond to security incidents in real-time.
+   - **Implementation**:
+     - **Development**: Basic monitoring for critical issues in development environments.
+     - **UAT**: Enhanced monitoring to track user behavior and system performance under testing conditions.
+     - **Production**: Utilize Azure Application Insights and Azure Security Center to monitor application health, detect anomalies, and enable incident response protocols.
+
+## 5. **Backup and Recovery**
+   - **Requirement**: Implement regular data backups and provide recovery options in case of data loss or security breaches.
+   - **Implementation**:
+     - **Development**: Regularly back up test data to prevent loss during development.
+     - **UAT**: Maintain backups of test configurations and data to ensure a recovery point during user acceptance testing.
+     - **Production**: Establish a robust backup strategy, including automated daily backups and tested recovery procedures to minimize downtime in case of data loss or incidents.
+
+
+
